@@ -4,6 +4,7 @@ Directus-Hook, der ChatGPT-Copy/Paste-Attribute (`data-start`, `data-end`, `data
 Welche Felder geprüft werden, steuert die Umgebungsvariable `RICHTEXT_SANITIZE_FIELDS` – der Code selbst ist projektneutral.
 
 - Host: Directus `^12.0.0` · Node 22 · Typ `hook` (`items.create`, `items.update`)
+- Lizenz: [MIT](LICENSE)
 - Versionierung: [SemVer](https://semver.org/lang/de/), Änderungen in [CHANGELOG.md](CHANGELOG.md)
 
 ## Hintergrund
@@ -26,7 +27,7 @@ Beim Start loggt der Hook `[richtext-sanitize] active for: …`. Fehlt die Varia
 
 ### Bestand bereinigen
 
-Der Hook greift nur beim Speichern. Bereits gespeicherte Inhalte müssen einmalig per Skript über die REST-API bereinigt werden (Beispiel im Projekt marks-grillhaus: `scripts/cleanup-richtext-chatgpt-attrs.mjs`). `stripChatGptAttributes()` aus `src/lib.js` ist die Referenz-Implementierung – Kopien synchron halten.
+Der Hook greift nur beim Speichern. Bereits gespeicherte Inhalte müssen einmalig per Skript über die REST-API bereinigt werden (Skript, das alle betroffenen Items liest, `stripChatGptAttributes()` anwendet und nur geänderte Felder zurückschreibt). `stripChatGptAttributes()` aus `src/lib.js` ist die Referenz-Implementierung – Kopien synchron halten.
 
 ## Entwicklung
 
