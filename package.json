@@ -1,6 +1,6 @@
 {
 	"name": "directus-extension-richtext-sanitize-hook",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Directus hook that strips ChatGPT copy/paste attributes from configurable rich text fields (Directus 12 / Tiptap).",
 	"private": true,
 	"license": "MIT",
